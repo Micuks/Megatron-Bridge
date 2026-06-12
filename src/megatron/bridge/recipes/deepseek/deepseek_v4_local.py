@@ -110,3 +110,18 @@ def deepseek_v4_flash_local_pretrain_mini_config(hf_path=None):
     cfg.train.micro_batch_size = 1
 
     return cfg
+
+
+def deepseek_v4_flash_local_pretrain_mini_compress_config(hf_path=None):
+    """Tiny DPSv4-Flash mock pretrain with CSA compress ratios=[0,0,4,128,4,128,4,0].
+
+    Identical to the window-only mini config but with seq_length=1024 to stay
+    within 80 GB VRAM when CSA compressors (ratio=4 DSA Indexer, ratio=128
+    full-compress KV) are active.
+    """
+    cfg = deepseek_v4_flash_local_pretrain_mini_config(hf_path=hf_path)
+
+    cfg.model.csa_compress_ratios = [0, 0, 4, 128, 4, 128, 4, 0]
+    cfg.model.seq_length = 1024
+
+    return cfg
