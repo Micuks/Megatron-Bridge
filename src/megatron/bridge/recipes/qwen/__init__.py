@@ -71,6 +71,11 @@ from .qwen3 import (
 )
 
 # Qwen3 MoE models
+from .qwen3_moe_local import (
+    qwen3_30b_a3b_local_pretrain_config,
+    qwen3_30b_a3b_local_sft_config,
+)
+
 from .qwen3_moe import (
     qwen3_30b_a3b_peft_config,
     qwen3_30b_a3b_pretrain_config,
@@ -149,6 +154,9 @@ __all__ = [
     "qwen3_235b_a22b_pretrain_config",
     "qwen3_235b_a22b_sft_config",
     "qwen3_235b_a22b_peft_config",
+    # Qwen3 MoE local recipes (pod-friendly, accept hf_path)
+    "qwen3_30b_a3b_local_pretrain_config",
+    "qwen3_30b_a3b_local_sft_config",
     # Qwen3-Next models
     "qwen3_next_80b_a3b_pretrain_config",
     "qwen3_next_80b_a3b_sft_config",

@@ -32,6 +32,8 @@ from .deepseek_v3 import (
 )
 
 # DeepSeek V4
+from .deepseek_v4_local import deepseek_v4_flash_local_pretrain_config, deepseek_v4_flash_local_pretrain_mini_config
+
 from .deepseek_v4 import (
     deepseek_v4_flash_pretrain_config,
     deepseek_v4_flash_pretrain_muon_config,
@@ -49,6 +51,8 @@ __all__ = [
     "deepseek_v3_pretrain_config_32nodes",
     "set_deepseek_v3_pipeline_model_parallel_layout",
     # DeepSeek V4
+    "deepseek_v4_flash_local_pretrain_config",
+    "deepseek_v4_flash_local_pretrain_mini_config",
     "deepseek_v4_flash_pretrain_config",
     "deepseek_v4_flash_pretrain_mxfp8_config",
     "deepseek_v4_flash_pretrain_muon_config",
