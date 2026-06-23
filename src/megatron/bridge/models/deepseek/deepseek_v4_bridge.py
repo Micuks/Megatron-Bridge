@@ -358,6 +358,20 @@ class DeepSeekV4Bridge(MegatronModelBridge):
         # Megatron keeps the regular and compressed CSA RoPE bases separately.
         provider.apply_rope_fusion = True
         provider.rope_type = "yarn"
+        # Force full rotation over the positional-embedding head dim.
+        #
+        # The generic HF->Megatron config map copies ``partial_rotary_factor``
+        # into ``rotary_percent``. DeepSeek-V4 reports
+        # ``partial_rotary_factor = qk_rope_head_dim / head_dim = 64 / 512 = 0.125``
+        # (rotary span measured against the full 512-wide head_dim). Megatron's
+        # MLA rotary, however, is built on ``qk_pos_emb_head_dim`` (= 64, the rope
+        # span itself), so ``rotary_percent`` here multiplies 64, not 512.
+        # Inheriting 0.125 would shrink the YaRN cos/sin to 64 * 0.125 = 8 wide
+        # while every consumer still treats the rope span as 64 -- the fused
+        # kernel then reads 64-wide cos/sin out of an 8-wide buffer and produces
+        # NaNs. The rope already spans the entire ``qk_pos_emb_head_dim``, so the
+        # correct value is 1.0.
+        provider.rotary_percent = 1.0
         rope_params = getattr(hf_config, "rope_scaling", None) or getattr(hf_config, "rope_parameters", None) or {}
         if "compress" in rope_params:
             main_rope_params = rope_params.get("main", {})
